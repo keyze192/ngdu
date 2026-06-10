@@ -1,0 +1,1128 @@
+/* ============================================
+   НГДУ «Сургутнефть» — Единый корпоративный стиль
+   ============================================ */
+
+:root {
+    --color-blue: #1E4A6E;
+    --color-blue-light: #2C6F9E;
+    --color-gold: #C9A84C;
+    --color-gold-light: #DEB45A;
+    --color-bg: #F5F7FA;
+    --color-text: #1A2C3C;
+    --color-text-light: #6B7A8A;
+    --color-white: #FFFFFF;
+    --color-border: #E8ECF0;
+    --shadow: 0 4px 12px rgba(0,0,0,0.05);
+    --shadow-hover: 0 8px 24px rgba(0,0,0,0.1);
+    --shadow-gold: 0 8px 20px rgba(201,168,76,0.3);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', 'Segoe UI', sans-serif;
+    background: var(--color-bg);
+    color: var(--color-text);
+    line-height: 1.5;
+}
+
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+/* ===== АНИМАЦИИ ===== */
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeInLeft {
+    from { opacity: 0; transform: translateX(-30px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+@keyframes fadeInRight {
+    from { opacity: 0; transform: translateX(30px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+@keyframes scaleIn {
+    from { opacity: 0; transform: scale(0.9); }
+    to { opacity: 1; transform: scale(1); }
+}
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+/* ===== ХЕДЕР ===== */
+.header {
+    background: var(--color-blue);
+    color: white;
+    padding: 1rem 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+.header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+.logo h1 {
+    font-size: 1.5rem;
+    margin-bottom: 0.25rem;
+}
+.logo p {
+    font-size: 0.8rem;
+    opacity: 0.8;
+}
+
+/* ===== НАВИГАЦИЯ ===== */
+.nav {
+    background: white;
+    box-shadow: var(--shadow);
+    position: sticky;
+    top: 70px;
+    z-index: 99;
+}
+.nav ul {
+    display: flex;
+    list-style: none;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    padding: 0.75rem 0;
+}
+.nav a {
+    display: block;
+    padding: 0.5rem 1.25rem;
+    text-decoration: none;
+    color: var(--color-text);
+    border-radius: 50px;
+    transition: all 0.3s;
+    font-weight: 500;
+}
+.nav a:hover {
+    background: var(--color-gold);
+    color: white;
+}
+
+/* ===== HERO-БЛОК (ГЛАВНАЯ) ===== */
+.hero {
+    background: linear-gradient(135deg, rgba(30,74,110,0.6) 0%, rgba(44,111,158,0.6) 100%), url('/surgutneft/assets/images/hero-bg.jpg');
+    background-size: cover;
+    background-position: center;
+    border-radius: 32px;
+    padding: 3rem;
+    margin-bottom: 2rem;
+    color: white;
+    text-align: center;
+    animation: fadeInUp 0.8s ease-out;
+}
+.hero-stats {
+    display: flex;
+    justify-content: center;
+    gap: 3rem;
+    margin-top: 2rem;
+    flex-wrap: wrap;
+}
+.hero-stats .stat-item {
+    text-align: center;
+    padding: 1rem 2rem;
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(10px);
+    border-radius: 60px;
+    transition: all 0.3s;
+}
+.hero-stats .stat-item:hover {
+    transform: translateY(-5px);
+    background: rgba(0, 0, 0, 0.6);
+}
+.hero-stats .stat-number {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--color-gold);
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+}
+.hero-stats .stat-label {
+    font-size: 0.8rem;
+    color: white;
+    text-shadow: 1px 1px 1px rgba(0,0,0,0.3);
+}
+
+/* ===== КАРТОЧКИ РАЗДЕЛОВ ===== */
+.section {
+    background: white;
+    border-radius: 24px;
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+    box-shadow: var(--shadow);
+    animation: fadeInUp 0.8s ease-out;
+}
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 2px solid var(--color-border);
+}
+.section-header h2 {
+    font-size: 1.3rem;
+    color: var(--color-blue);
+}
+.card-sng {
+    background: rgba(255, 255, 255, 0.92);
+    border: 1px solid var(--color-border);
+    border-radius: 28px;
+    padding: 1.5rem;
+    transition: all 0.25s ease;
+    box-shadow: 0 10px 20px rgba(11, 42, 59, 0.06);
+    height: 100%;
+    position: relative;
+}
+.card-sng:hover {
+    transform: translateY(-4px);
+    background: white;
+    border-color: var(--color-gold-light);
+}
+.icon-circle {
+    width: 56px;
+    height: 56px;
+    background: rgba(30, 74, 110, 0.1);
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.25rem;
+}
+.icon-circle i {
+    font-size: 26px;
+    color: var(--color-blue);
+}
+.quick-links {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+/* ===== КНОПКИ ===== */
+.btn {
+    display: inline-block;
+    padding: 0.7rem 1.5rem;
+    background: var(--color-blue);
+    color: white;
+    text-decoration: none;
+    border-radius: 50px;
+    transition: all 0.3s;
+    font-weight: 500;
+    border: none;
+    cursor: pointer;
+}
+.btn:hover {
+    background: var(--color-blue-light);
+    transform: translateY(-2px);
+}
+.btn-gold {
+    background: var(--color-gold);
+    color: var(--color-text);
+}
+.btn-gold:hover {
+    background: var(--color-gold-light);
+    box-shadow: var(--shadow-gold);
+}
+.btn-outline {
+    background: transparent;
+    border: 1px solid var(--color-border);
+    color: var(--color-text);
+}
+.btn-outline:hover {
+    background: var(--color-gold);
+    border-color: var(--color-gold);
+    color: white;
+}
+
+/* ===== СЛАЙДЕР ===== */
+.slider-section {
+    margin-bottom: 2rem;
+}
+.slider-container {
+    position: relative;
+    background: linear-gradient(135deg, #0B2A3B, #1E4A6E);
+    border-radius: 32px;
+    overflow: hidden;
+    width: 100%;
+    min-height: 500px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+}
+.slider-wrapper {
+    display: flex;
+    transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.slide {
+    flex: 0 0 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 550px;
+    padding: 2rem;
+}
+.slide img {
+    max-width: 90%;
+    max-height: 500px;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    border-radius: 16px;
+    transition: transform 0.3s ease;
+}
+.slide img:hover {
+    transform: scale(1.02);
+}
+.slider-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 56px;
+    height: 56px;
+    background: rgba(0,0,0,0.6);
+    backdrop-filter: blur(4px);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 32px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s;
+    z-index: 20;
+}
+.slider-btn:hover {
+    background: var(--color-gold);
+    transform: translateY(-50%) scale(1.1);
+    box-shadow: 0 0 15px rgba(201,168,76,0.5);
+}
+.prev { left: 25px; }
+.next { right: 25px; }
+.slider-dots {
+    position: absolute;
+    bottom: 25px;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    z-index: 20;
+}
+.slider-dot {
+    width: 12px;
+    height: 12px;
+    background: rgba(255,255,255,0.5);
+    border-radius: 50%;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+.slider-dot:hover {
+    background: rgba(255,255,255,0.9);
+    transform: scale(1.2);
+}
+.slider-dot.active {
+    background: var(--color-gold);
+    width: 32px;
+    border-radius: 12px;
+}
+
+/* ===== СТРАНИЦА ДНИ РОЖДЕНИЯ ===== */
+.birthdays-page {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 20px;
+    min-height: calc(100vh - 200px);
+}
+.birthdays-header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+.birthdays-header h1 {
+    font-size: 36px;
+    color: var(--color-blue);
+    margin-bottom: 10px;
+    font-weight: 700;
+}
+.birthdays-header p {
+    color: var(--color-text-light);
+    font-size: 16px;
+}
+.birthdays-stats {
+    display: flex;
+    gap: 30px;
+    justify-content: center;
+    margin-bottom: 40px;
+    flex-wrap: wrap;
+}
+.stat-card {
+    background: white;
+    padding: 25px 45px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: var(--shadow);
+    transition: all 0.3s ease;
+}
+.stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-hover);
+}
+.stat-number {
+    font-size: 36px;
+    font-weight: 800;
+    color: var(--color-gold);
+    line-height: 1.2;
+}
+.stat-label {
+    font-size: 14px;
+    color: var(--color-text-light);
+    margin-top: 5px;
+}
+.table-container {
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    margin-bottom: 30px;
+}
+.birthdays-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+.birthdays-table th {
+    background: var(--color-blue);
+    color: white;
+    padding: 16px 15px;
+    text-align: left;
+    font-weight: 600;
+    font-size: 14px;
+}
+.birthdays-table td {
+    padding: 14px 15px;
+    border-bottom: 1px solid var(--color-border);
+    vertical-align: middle;
+}
+.birthdays-table tr:hover {
+    background: rgba(201,168,76,0.05);
+}
+.birthday-date {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--color-gold), var(--color-gold-light));
+    color: #0B2A3B;
+    padding: 6px 14px;
+    border-radius: 30px;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+.no-date {
+    color: var(--color-text-light);
+    font-size: 13px;
+}
+.empty-state {
+    text-align: center;
+    padding: 60px 20px;
+}
+.empty-icon {
+    font-size: 48px;
+    margin-bottom: 15px;
+}
+.empty-state p {
+    font-size: 18px;
+    color: var(--color-text-light);
+    margin-bottom: 10px;
+}
+.empty-state small {
+    color: #aaa;
+}
+.pagination {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 20px;
+    flex-wrap: wrap;
+}
+.pagination a, .pagination span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 40px;
+    height: 40px;
+    padding: 0 12px;
+    background: white;
+    border-radius: 20px;
+    text-decoration: none;
+    color: var(--color-text);
+    font-weight: 500;
+    transition: all 0.3s;
+    box-shadow: var(--shadow);
+}
+.pagination a:hover {
+    background: var(--color-gold);
+    color: #0B2A3B;
+    transform: translateY(-2px);
+}
+.pagination .active {
+    background: var(--color-blue);
+    color: white;
+}
+
+/* ===== ТЕЛЕФОННЫЙ СПРАВОЧНИК ===== */
+.directory-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 20px;
+}
+.directory-header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+.directory-header h1 {
+    font-size: 2rem;
+    color: var(--color-blue);
+}
+.filters-bar {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 24px;
+    margin-bottom: 2rem;
+    box-shadow: var(--shadow);
+}
+.filters-row {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    align-items: flex-end;
+}
+.search-box {
+    flex: 2;
+    min-width: 260px;
+}
+.search-box input {
+    width: 100%;
+    padding: 12px 18px;
+    border: 2px solid var(--color-border);
+    border-radius: 60px;
+}
+.search-box input:focus {
+    outline: none;
+    border-color: var(--color-gold);
+}
+.filter-box {
+    min-width: 200px;
+}
+.filter-box select {
+    width: 100%;
+    padding: 12px 18px;
+    border: 2px solid var(--color-border);
+    border-radius: 60px;
+    background: white;
+    cursor: pointer;
+}
+.btn-search {
+    background: var(--color-blue);
+    color: white;
+    padding: 12px 28px;
+    border: none;
+    border-radius: 60px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+.btn-search:hover {
+    background: var(--color-blue-light);
+    transform: translateY(-2px);
+}
+.reset-btn {
+    display: inline-block;
+    padding: 12px 28px;
+    background: #f0f0f0;
+    border-radius: 60px;
+    text-decoration: none;
+    color: var(--color-text);
+    transition: all 0.3s;
+}
+.stats-bar {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+.stats-count {
+    background: white;
+    padding: 8px 24px;
+    border-radius: 60px;
+    font-size: 0.85rem;
+    box-shadow: var(--shadow);
+}
+.stats-count strong {
+    color: var(--color-gold);
+}
+.directory-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+}
+.directory-table th {
+    background: var(--color-blue);
+    color: white;
+    padding: 1rem;
+    text-align: left;
+}
+.directory-table td {
+    padding: 1rem;
+    border-bottom: 1px solid var(--color-border);
+}
+.directory-table tr:hover {
+    background: rgba(201,168,76,0.05);
+}
+.tab-number {
+    font-family: monospace;
+    font-weight: 600;
+    color: var(--color-blue);
+    background: rgba(30,74,110,0.08);
+    padding: 4px 10px;
+    border-radius: 20px;
+    display: inline-block;
+    font-size: 0.8rem;
+}
+.employee-cell {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+.employee-avatar {
+    width: 40px;
+    height: 40px;
+    background: linear-gradient(135deg, var(--color-blue), var(--color-blue-light));
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    color: white;
+}
+.phone-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--color-blue);
+    text-decoration: none;
+    font-weight: 600;
+    padding: 6px 12px;
+    background: rgba(30,74,110,0.08);
+    border-radius: 40px;
+    transition: all 0.2s;
+}
+.phone-link:hover {
+    background: var(--color-blue);
+    color: white;
+}
+.email-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--color-text-light);
+    text-decoration: none;
+    padding: 6px 12px;
+    border-radius: 40px;
+    transition: all 0.2s;
+}
+.email-link:hover {
+    background: #f0f0f0;
+    color: var(--color-gold);
+}
+.pagination {
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-top: 2rem;
+    flex-wrap: wrap;
+}
+.pagination a, .pagination span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 40px;
+    height: 40px;
+    padding: 0 12px;
+    background: white;
+    border-radius: 40px;
+    text-decoration: none;
+    color: var(--color-text);
+    font-weight: 500;
+    transition: all 0.2s;
+    box-shadow: var(--shadow);
+}
+.pagination a:hover {
+    background: var(--color-gold);
+    color: white;
+    transform: translateY(-2px);
+}
+.pagination .active {
+    background: var(--color-blue);
+    color: white;
+}
+.empty-state {
+    text-align: center;
+    padding: 4rem;
+    background: white;
+    border-radius: 24px;
+}
+
+/* ===== КРАСИВЫЕ КАРТОЧКИ ДЛЯ ОООП И ПРОФКОМА ===== */
+.ooop-grid,
+.grid-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 30px;
+    margin-top: 30px;
+}
+
+.ooop-card,
+.info-card {
+    position: relative;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border-radius: 28px;
+    padding: 35px 25px 30px;
+    text-align: center;
+    transition: all 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    overflow: hidden;
+}
+
+.ooop-card::before,
+.info-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: linear-gradient(90deg, var(--color-gold), var(--color-gold-light), var(--color-gold));
+    transform: scaleX(0);
+    transition: transform 0.4s ease;
+}
+
+.ooop-card:hover::before,
+.info-card:hover::before {
+    transform: scaleX(1);
+}
+
+.ooop-card:hover,
+.info-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 25px 40px rgba(0, 0, 0, 0.12);
+    border-color: rgba(201, 168, 76, 0.3);
+}
+
+.ooop-icon,
+.card-icon {
+    font-size: 56px;
+    margin-bottom: 20px;
+    display: inline-block;
+    transition: transform 0.3s ease;
+}
+
+.ooop-card:hover .ooop-icon,
+.info-card:hover .card-icon {
+    transform: scale(1.1) rotate(5deg);
+}
+
+.ooop-card h3,
+.info-card h3 {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--color-blue);
+    margin-bottom: 12px;
+    letter-spacing: -0.3px;
+}
+
+.ooop-card p,
+.info-card p {
+    color: var(--color-text-light);
+    font-size: 13px;
+    line-height: 1.5;
+    margin-bottom: 25px;
+}
+
+.btn-ooop,
+.info-card .btn-outline {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: linear-gradient(135deg, var(--color-blue) 0%, var(--color-blue-light) 100%);
+    color: white;
+    padding: 12px 28px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    border: none;
+    cursor: pointer;
+}
+
+.btn-ooop:hover,
+.info-card .btn-outline:hover {
+    background: linear-gradient(135deg, var(--color-gold) 0%, var(--color-gold-light) 100%);
+    color: #0B2A3B;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(201, 168, 76, 0.3);
+}
+
+.link-small {
+    display: inline-block;
+    font-size: 11px;
+    color: #aaa;
+    text-decoration: none;
+    margin-top: 12px;
+    transition: color 0.2s;
+}
+
+.link-small:hover {
+    color: var(--color-gold);
+}
+
+/* Блок контактов (для Профкома) */
+.contact-block {
+    background: white;
+    border-radius: 28px;
+    padding: 30px 35px;
+    margin-top: 30px;
+    box-shadow: var(--shadow);
+    transition: all 0.3s;
+    border: 1px solid rgba(0, 0, 0, 0.03);
+}
+
+.contact-block:hover {
+    box-shadow: var(--shadow-hover);
+    transform: translateY(-3px);
+}
+
+.contact-block h3 {
+    color: var(--color-blue);
+    font-size: 20px;
+    margin-bottom: 25px;
+    padding-bottom: 12px;
+    border-bottom: 3px solid var(--color-gold);
+    display: inline-block;
+}
+
+.contact-block p {
+    margin-bottom: 12px;
+    color: var(--color-text);
+    font-size: 15px;
+}
+
+.contact-block strong {
+    color: var(--color-blue);
+    font-weight: 600;
+}
+
+/* Заголовок секции */
+.section-header {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.section-header h2 {
+    font-size: 28px;
+    font-weight: 700;
+    background: linear-gradient(135deg, var(--color-blue) 0%, var(--color-blue-light) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    display: inline-block;
+}
+
+.section-header p {
+    color: var(--color-text-light);
+    font-size: 15px;
+    margin-top: 8px;
+}
+
+/* ===== ФУТЕР ===== */
+.footer {
+    background: var(--color-blue);
+    color: white;
+    text-align: center;
+    padding: 1.5rem;
+    margin-top: 2rem;
+}
+
+/* ===== АДАПТИВ ===== */
+@media (max-width: 768px) {
+    .container { padding: 0 1rem; }
+    .hero { padding: 2rem 1rem; }
+    .hero-stats { gap: 1rem; }
+    .hero-stats .stat-number { font-size: 1.5rem; }
+    .hero-stats .stat-item { padding: 0.5rem 1rem; }
+    .search-form { flex-direction: column; }
+    .search-input-group, .filter-group { width: 100%; }
+    .phone-table th, .phone-table td { padding: 8px 10px; font-size: 12px; }
+    .slide { min-height: 380px; padding: 1rem; }
+    .slide img { max-height: 340px; }
+    .slider-btn { width: 44px; height: 44px; font-size: 28px; }
+    .prev { left: 12px; }
+    .next { right: 12px; }
+    .slider-dots { bottom: 15px; gap: 10px; }
+    .slider-dot { width: 8px; height: 8px; }
+    .slider-dot.active { width: 24px; }
+    .birthdays-header h1 { font-size: 24px; }
+    .birthdays-table th, .birthdays-table td { padding: 8px 10px; font-size: 12px; }
+    .stat-card { padding: 10px 20px; }
+    .stat-number { font-size: 22px; }
+    .ooop-grid,
+    .grid-cards {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+    .ooop-card,
+    .info-card {
+        padding: 25px 20px;
+    }
+    .ooop-icon,
+    .card-icon {
+        font-size: 44px;
+    }
+    .ooop-card h3,
+    .info-card h3 {
+        font-size: 18px;
+    }
+    .section-header h2 {
+        font-size: 22px;
+    }
+}
+
+/* ============================================
+    СТИЛИ ДЛЯ ОООП И ПРОФКОМА
+   ============================================ */
+
+/* Сетка карточек */
+.ooop-grid,
+.profkom-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 30px;
+    margin-top: 30px;
+    margin-bottom: 40px;
+}
+
+/* Карточка с эффектом стекла */
+.ooop-card,
+.profkom-card {
+    position: relative;
+    background: white;
+    border-radius: 24px;
+    padding: 35px 25px 30px;
+    text-align: center;
+    transition: all 0.3s ease;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+    border: 1px solid rgba(0, 0, 0, 0.04);
+    overflow: hidden;
+}
+
+/* Золотая полоска сверху при наведении */
+.ooop-card::before,
+.profkom-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: linear-gradient(90deg, #C9A84C, #DEB45A, #C9A84C);
+    transform: scaleX(0);
+    transition: transform 0.4s ease;
+}
+
+.ooop-card:hover::before,
+.profkom-card:hover::before {
+    transform: scaleX(1);
+}
+
+/* Эффект при наведении */
+.ooop-card:hover,
+.profkom-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 35px rgba(0, 0, 0, 0.1);
+}
+
+/* Иконки */
+.ooop-icon,
+.profkom-icon {
+    font-size: 52px;
+    margin-bottom: 20px;
+    display: inline-block;
+    transition: transform 0.3s ease;
+}
+
+.ooop-card:hover .ooop-icon,
+.profkom-card:hover .profkom-icon {
+    transform: scale(1.1) rotate(5deg);
+}
+
+/* Заголовки */
+.ooop-card h3,
+.profkom-card h3 {
+    font-size: 20px;
+    font-weight: 700;
+    color: #1E4A6E;
+    margin-bottom: 12px;
+}
+
+/* Текст */
+.ooop-card p,
+.profkom-card p {
+    color: #6B7A8A;
+    font-size: 13px;
+    line-height: 1.5;
+    margin-bottom: 25px;
+}
+
+/* Кнопки внутри карточек */
+.btn-ooop,
+.btn-profkom {
+    display: inline-block;
+    background: linear-gradient(135deg, #1E4A6E, #2C6F9E);
+    color: white;
+    padding: 12px 28px;
+    border-radius: 40px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.btn-ooop:hover,
+.btn-profkom:hover {
+    background: linear-gradient(135deg, #C9A84C, #DEB45A);
+    color: #0B2A3B;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(201, 168, 76, 0.3);
+}
+
+/* Маленькая ссылка на папку */
+.link-small {
+    display: inline-block;
+    font-size: 11px;
+    color: #aaa;
+    text-decoration: none;
+    margin-top: 12px;
+    transition: color 0.2s;
+}
+
+.link-small:hover {
+    color: #C9A84C;
+}
+
+/* Блок контактов (Профком) */
+.contact-block {
+    background: white;
+    border-radius: 24px;
+    padding: 30px 35px;
+    margin-top: 20px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    transition: all 0.3s;
+}
+
+.contact-block:hover {
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.1);
+    transform: translateY(-3px);
+}
+
+.contact-block h3 {
+    color: #1E4A6E;
+    font-size: 20px;
+    margin-bottom: 25px;
+    padding-bottom: 12px;
+    border-bottom: 3px solid #C9A84C;
+    display: inline-block;
+}
+
+.contact-block p {
+    margin-bottom: 12px;
+    color: #1A2C3C;
+    font-size: 15px;
+}
+
+.contact-block strong {
+    color: #1E4A6E;
+    font-weight: 600;
+}
+
+/* Заголовок секции */
+.section-header {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.section-header h2 {
+    font-size: 28px;
+    font-weight: 700;
+    background: linear-gradient(135deg, #1E4A6E, #2C6F9E);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    display: inline-block;
+}
+
+.section-header p {
+    color: #6B7A8A;
+    font-size: 15px;
+    margin-top: 8px;
+}
+
+/* Адаптив */
+@media (max-width: 768px) {
+    .ooop-grid,
+    .profkom-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+    
+    .ooop-card,
+    .profkom-card {
+        padding: 25px 20px;
+    }
+    
+    .ooop-icon,
+    .profkom-icon {
+        font-size: 44px;
+    }
+    
+    .ooop-card h3,
+    .profkom-card h3 {
+        font-size: 18px;
+    }
+    
+    .section-header h2 {
+        font-size: 22px;
+    }
+    
+    .contact-block {
+        padding: 20px;
+    }
+}
