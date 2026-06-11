@@ -62,7 +62,7 @@ while ($row = $departments_result->fetch_assoc()) {
 <div class="section">
     <div class="directory-header">
         <h1>📞 Телефонный справочник</h1>
-        <p>Поиск сотрудников НГДУ «Сургутнефть»</p>
+        <p>Специально для Димы(Царя Яйцекрутов)</p>
     </div>
 
     <!-- Форма поиска и фильтрации -->

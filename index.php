@@ -98,7 +98,7 @@ $upcoming_birthdays = getUpcomingBirthdays($conn, 7);
 <div class="section">
     <div class="section-header">
         <h2>📅 Ближайшие дни рождения</h2>
-        <a href="/modules/birthdays/" class="btn btn-outline">Все сотрудники →</a>
+        <a href="/surgutneft/modules/birthdays/index.php" class="btn btn-outline">Все сотрудники →</a>
     </div>
     
     <div class="upcoming-list">
